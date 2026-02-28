@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>AIAIX — Logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #141414;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding: 80px 40px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .section-label {
+    text-align: center;
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* ================================
+     VERSION CARRÉE — GBP / Réseaux
+  ================================ */
+  .logo-square {
+    width: 800px;
+    height: 800px;
+    background: #080808;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* Cadre fin intérieur */
+  .logo-square::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(200, 169, 110, 0.15);
+    pointer-events: none;
+  }
+
+  /* Points décoratifs aux coins */
+  .corner {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #c8a96e;
+    opacity: 0.5;
+  }
+  .corner.tl { top: 40px; left: 40px; transform: translate(-3px, -3px); }
+  .corner.tr { top: 40px; right: 40px; transform: translate(3px, -3px); }
+  .corner.bl { bottom: 40px; left: 40px; transform: translate(-3px, 3px); }
+  .corner.br { bottom: 40px; right: 40px; transform: translate(3px, 3px); }
+
+  .sq-eyebrow {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.55em;
+    color: rgba(200, 169, 110, 0.55);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    margin-right: -0.55em;
+  }
+
+  .sq-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 176px;
+    color: #c8a96e;
+    letter-spacing: 16px;
+    line-height: 1;
+    margin-right: -16px;
+  }
+
+  .sq-divider {
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c8a96e, transparent);
+    margin: 28px 0;
+    opacity: 0.7;
+  }
+
+  .sq-sub {
+    font-size: 13px;
+    font-weight: 200;
+    letter-spacing: 0.5em;
+    color: rgba(200, 169, 110, 0.6);
+    text-transform: uppercase;
+    margin-right: -0.5em;
+  }
+
+  /* ================================
+     VERSION HORIZONTALE — Site/Email
+  ================================ */
+  .logo-horizontal {
+    height: 160px;
+    background: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 80px;
+    gap: 32px;
+    min-width: 600px;
+  }
+
+  .h-diamond {
+    width: 52px; height: 52px;
+    border: 1.5px solid #c8a96e;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .h-diamond::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(200, 169, 110, 0.35);
+  }
+
+  .h-word {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 68px;
+    color: #c8a96e;
+    letter-spacing: 10px;
+    line-height: 1;
+    margin-right: -10px;
+  }
+
+  /* ================================
+     VERSION CLAIRE — Sur fond blanc
+  ================================ */
+  .logo-light {
+    width: 800px;
+    height: 800px;
+    background: #f5f0ea;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .logo-light::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(26, 26, 26, 0.1);
+    pointer-events: none;
+  }
+
+  .logo-light .corner { background: #1a1a1a; opacity: 0.2; }
+  .logo-light .sq-eyebrow { color: rgba(26, 26, 26, 0.4); }
+  .logo-light .sq-main { color: #1a1a1a; }
+  .logo-light .sq-divider { background: linear-gradient(to right, transparent, #1a1a1a, transparent); opacity: 0.3; }
+  .logo-light .sq-sub { color: rgba(26, 26, 26, 0.45); }
+
+  /* Instructions */
+  .instructions {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px 32px;
+    max-width: 800px;
+    width: 100%;
+  }
+  .instructions h3 {
+    color: #c8a96e;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .instructions li {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-left: 20px;
+  }
+  .instructions li strong { color: #ccc; }
+</style>
+</head>
+<body>
+
+  <!-- INSTRUCTIONS -->
+  <div class="instructions">
+    <h3>Comment utiliser ce fichier</h3>
+    <ul>
+      <li><strong>GBP / Réseaux sociaux :</strong> Clic droit sur la version carrée → "Enregistrer l'image sous" ou screenshot</li>
+      <li><strong>Site web :</strong> La version horizontale est déjà intégrée dans le site via le code typographique</li>
+      <li><strong>Pour exporter en PNG :</strong> Ouvre DevTools (F12) → onglet "Capture node screenshot" sur l'élément voulu</li>
+    </ul>
+  </div>
+
+  <!-- VERSION CARRÉE SOMBRE -->
+  <div>
+    <p class="section-label">Version sombre — GBP · Réseaux sociaux · Favicon</p>
+    <div class="logo-square">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="sq-eyebrow">Agence IA</div>
+      <div class="sq-main">AIAIX</div>
+      <div class="sq-divider"></div>
+      <div class="sq-sub">Aix-en-Provence</div>
+    </div>
+  </div>
+
+  <!-- VERSION HORIZONTALE -->
+  <div>
+    <p class="section-label">Version horizontale — Email · Présentation · Documents</p>
+    <div class="logo-horizontal">
+      <div class="h-diamond"></div>
+      <div class="h-word">AIAIX</div>
+    </div>
+  </div>
+
+  <!-- VERSION CLAIRE -->
+  <div>
+    <p class="section-label">Version claire — Sur fond blanc</p>
+    <div class="logo-light">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="sq-eyebrow">Agence IA</div>
+      <div class="sq-main">AIAIX</div>
+      <div class="sq-divider"></div>
+      <div class="sq-sub">Aix-en-Provence</div>
+    </div>
+  </div>
+
+</body>
+</html>
