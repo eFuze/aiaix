@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#080808"/>
+
+  <!-- Grid lines subtle -->
+  <defs>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(200,169,110,0.04)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="75%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="rgba(200,169,110,0.09)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Gold top border -->
+  <rect width="1200" height="3" fill="#c8a96e"/>
+
+  <!-- Logo -->
+  <text x="60" y="88" font-family="Arial Black, sans-serif" font-size="44" font-weight="900" letter-spacing="8" fill="#c8a96e">AI</text>
+  <text x="120" y="88" font-family="Arial Black, sans-serif" font-size="44" font-weight="900" letter-spacing="8" fill="#f8f6f2">AIX</text>
+
+  <!-- Gold dot -->
+  <circle cx="113" cy="74" r="5" fill="#c8a96e"/>
+
+  <!-- Eyebrow -->
+  <rect x="60" y="118" width="36" height="1" fill="#c8a96e"/>
+  <text x="106" y="129" font-family="Arial, sans-serif" font-size="13" letter-spacing="4" fill="#c8a96e" text-transform="uppercase">AGENCE IA — AIX-EN-PROVENCE &amp; PACA</text>
+
+  <!-- Main headline -->
+  <text x="60" y="240" font-family="Arial Black, sans-serif" font-size="88" font-weight="900" letter-spacing="4" fill="#f8f6f2">L'INTELLIGENCE</text>
+  <text x="60" y="340" font-family="Arial Black, sans-serif" font-size="88" font-weight="900" letter-spacing="4" fill="#c8a96e">ARTIFICIELLE</text>
+  <text x="60" y="420" font-family="Georgia, serif" font-size="56" font-style="italic" fill="#bbbbbb">au service de vos résultats</text>
+
+  <!-- Separator line -->
+  <rect x="60" y="468" width="1080" height="1" fill="#272727"/>
+
+  <!-- Bottom info -->
+  <text x="60" y="512" font-family="Arial, sans-serif" font-size="18" letter-spacing="2" fill="#888888">PME &amp; ETI · Automatisation · Microsoft Copilot · Machine Learning · Power BI</text>
+
+  <!-- URL -->
+  <text x="60" y="578" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#c8a96e">aiaix.fr</text>
+
+  <!-- Gold accent right -->
+  <rect x="1140" y="0" width="3" height="630" fill="rgba(200,169,110,0.2)"/>
+
+  <!-- Stats right side -->
+  <text x="820" y="512" font-family="Arial Black, sans-serif" font-size="14" letter-spacing="3" fill="#555555">RÉSULTATS EN 4 SEMAINES · AUDIT GRATUIT</text>
+
+</svg>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA pour la Logistique en PACA — Optimisation Tournées & Stock | AIAIX</title>
+  <meta name="description" content="Intelligence artificielle pour les PME logistiques de PACA : optimisation des tournées, gestion prédictive des stocks, traçabilité automatisée. Agence IA basée à Aix-en-Provence." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.aiaix.fr/logistique/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.aiaix.fr/logistique/" />
+  <meta property="og:title" content="IA pour la Logistique en PACA — AIAIX" />
+  <meta property="og:description" content="Optimisation des tournées, gestion prédictive des stocks, traçabilité automatisée. Agence IA pour PME logistiques de la région PACA." />
+  <meta property="og:image" content="https://www.aiaix.fr/og-image.svg" />
+  <meta property="og:locale" content="fr_FR" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "IA pour la Logistique en PACA",
+    "provider": {"@type": "Organization", "name": "AIAIX", "url": "https://www.aiaix.fr"},
+    "description": "Optimisation des tournées par algorithmes, gestion prédictive des stocks, traçabilité automatisée et automatisation des commandes pour les PME logistiques de PACA.",
+    "areaServed": [
+      {"@type": "City", "name": "Marseille"},
+      {"@type": "City", "name": "Aix-en-Provence"},
+      {"@type": "City", "name": "Fos-sur-Mer"},
+      {"@type": "State", "name": "Provence-Alpes-Côte d'Azur"}
+    ],
+    "serviceType": "Intelligence Artificielle Logistique"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Combien peut-on gagner sur les tournées avec l'IA ?", "acceptedAnswer": {"@type": "Answer", "text": "L'optimisation algorithmique des tournées réduit typiquement les kilomètres parcourus de 10 à 25% selon la densité des livraisons et la flexibilité horaire des destinataires. Cela se traduit directement en économies de carburant, d'usure véhicule et d'heures chauffeur."}},
+      {"@type": "Question", "name": "Faut-il un ERP ou TMS pour utiliser l'IA logistique ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'IA peut fonctionner avec des fichiers Excel de commandes ou des exports basiques de votre système actuel. L'intégration à un TMS ou ERP existant (Sage, Cegid, Generix) est possible mais pas obligatoire pour démarrer."}},
+      {"@type": "Question", "name": "L'IA peut-elle gérer les contraintes spécifiques de livraison (plages horaires, tonnage, véhicules) ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les algorithmes d'optimisation intègrent vos contraintes métier : fenêtres de livraison, capacité par véhicule, compétences chauffeur, zones géographiques, priorités client. Plus vos contraintes sont documentées, meilleure sera l'optimisation."}}
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23080808'/><text x='50%25' y='52%25' font-family='sans-serif' font-size='13' font-weight='700' fill='%23c8a96e' text-anchor='middle' dominant-baseline='central'>AI</text></svg>">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B77KRLWRJQ"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-B77KRLWRJQ');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --gold: #c8a96e; --gold-light: #d4b97e; --bg: #080808; --surface: #111; --surface2: #1a1a1a; --text: #e8e8e4; --text-muted: #888; --border: rgba(200,169,110,0.15); }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,8,8,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    /* BREADCRUMB */
+    .breadcrumb { max-width: 1200px; margin: 0 auto; padding: 90px 24px 0; font-size: 0.8rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--text-muted); }
+    .breadcrumb span { color: var(--gold); }
+
+    /* HERO */
+    .hero { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero-tag { display: inline-block; background: rgba(200,169,110,0.1); border: 1px solid var(--border); color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; letter-spacing: 1px; margin-bottom: 24px; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub { font-size: 1.15rem; color: var(--text-muted); max-width: 640px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: #000; font-weight: 500; padding: 14px 28px; border-radius: 4px; transition: background 0.2s; font-size: 0.95rem; }
+    .hero-cta:hover { background: var(--gold-light); text-decoration: none; }
+
+    /* SECTION */
+    section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; border-top: 1px solid var(--border); }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: 1px; margin-bottom: 48px; }
+    h2 em { font-style: normal; color: var(--gold); }
+
+    /* PROBLEMS */
+    .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .problem-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
+    .problem-icon { font-size: 2rem; margin-bottom: 16px; }
+    .problem-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 10px; color: var(--text); }
+    .problem-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* SOLUTIONS */
+    .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .solution-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 28px; position: relative; }
+    .solution-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 12px; color: var(--gold); }
+    .solution-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+    .solution-roi { font-size: 0.8rem; background: rgba(200,169,110,0.08); border-left: 2px solid var(--gold); padding: 8px 12px; color: var(--gold); border-radius: 0 4px 4px 0; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; padding: 20px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-q::after { content: '+'; color: var(--gold); font-size: 1.4rem; flex-shrink: 0; }
+    .faq-q[aria-expanded="true"]::after { content: '−'; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 24px; }
+    .faq-a.open { max-height: 300px; padding: 0 24px 20px; }
+    .faq-a p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* CTA */
+    .cta-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 56px 40px; text-align: center; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--text-muted); max-width: 520px; margin: 0 auto 32px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: #000; font-weight: 500; padding: 14px 28px; border-radius: 4px; transition: background 0.2s; }
+    .cta-btn:hover { background: var(--gold-light); text-decoration: none; }
+
+    /* RELATED */
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .related-card { border: 1px solid var(--border); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
+    .related-card:hover { border-color: var(--gold); }
+    .related-card .tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
+    .related-card h3 { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 2px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">AIAIX</a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#secteurs">Secteurs</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/#audit">Audit gratuit</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">Accueil</a> › <a href="/#secteurs">Secteurs</a> › <span>Logistique</span>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">IA · Logistique · PACA</div>
+  <h1>L'IA qui réduit vos coûts<br><em>logistiques</em> en PACA</h1>
+  <p class="hero-sub">Tournées non optimisées, ruptures de stock, traçabilité incomplète : les PME logistiques de Marseille, Fos-sur-Mer et Aix-en-Provence perdent des milliers d'euros par mois en inefficacités corrigeables par l'IA.</p>
+  <a href="/#audit" class="hero-cta">Demander un audit gratuit →</a>
+</div>
+
+<section>
+  <p class="section-label">Problèmes identifiés</p>
+  <h2>Ce que vous perdez <em>sans IA</em></h2>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="problem-icon">🗺️</div>
+      <h3>Tournées planifiées à la main</h3>
+      <p>Vos planificateurs passent des heures sur Excel à construire des tournées sous-optimales. Chaque retard ou nouvelle commande en urgence désorganise le planning entier.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📦</div>
+      <h3>Stocks mal calibrés</h3>
+      <p>Vous sur-stockez pour éviter les ruptures, ou vous vous retrouvez en rupture sur les articles clés. Résultat : capital immobilisé d'un côté, clients mécontents de l'autre.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📋</div>
+      <h3>Traçabilité manuelle & lacunaire</h3>
+      <p>Vos équipes saisissent les mouvements à la main, avec des erreurs et des délais. En cas de litige ou d'audit, retrouver l'historique d'une référence prend des heures.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🔄</div>
+      <h3>Renouvellement de commandes réactif</h3>
+      <p>Vous commandez quand le stock atteint le seuil critique, pas avant. Cette logique réactive génère des ruptures sur les pics de demande non anticipés.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Solutions IA</p>
+  <h2>Ce que l'IA peut faire pour <em>votre logistique</em></h2>
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <h3>Optimisation des tournées</h3>
+      <p>Algorithmes de routage (VRP) qui intègrent vos contraintes réelles : fenêtres de livraison, capacités véhicule, trafic en temps réel, priorités client. Recalcul automatique en cas d'ajout urgent.</p>
+      <div class="solution-roi">Réduction kilométrage : 10–25% selon la densité</div>
+    </div>
+    <div class="solution-card">
+      <h3>Prévision de la demande</h3>
+      <p>Modèles ML qui analysent votre historique de ventes, les saisonnalités, les promotions et les tendances marché pour calculer le stock optimal article par article, semaine par semaine.</p>
+      <div class="solution-roi">Réduction des ruptures : 30–50% selon les données disponibles</div>
+    </div>
+    <div class="solution-card">
+      <h3>Traçabilité automatisée</h3>
+      <p>Lecture automatique des bons de livraison par OCR, enregistrement des mouvements via scan ou RFID, tableau de bord temps réel. Zéro saisie manuelle, traçabilité complète.</p>
+      <div class="solution-roi">Temps de traçabilité : divisé par 5 à 10</div>
+    </div>
+    <div class="solution-card">
+      <h3>Réapprovisionnement automatique</h3>
+      <p>Déclenchement automatique des bons de commande fournisseurs quand les seuils prévisionnels sont atteints, avec calcul des quantités économiques et délais fournisseur intégrés.</p>
+      <div class="solution-roi">Capital immobilisé : -15 à 30% sur les stocks</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Notre approche</p>
+  <h2>Un déploiement <em>pragmatique</em></h2>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="problem-icon">1.</div>
+      <h3>Audit des flux actuels</h3>
+      <p>Analyse de vos données de tournées, de stock et de commandes sur 12 à 24 mois. Identification des gisements d'optimisation chiffrés avant tout investissement.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">2.</div>
+      <h3>Pilote sur un périmètre limité</h3>
+      <p>Déploiement sur une zone géographique ou une famille de produits pour valider le gain réel avant de généraliser. Résultats mesurables en 4 à 8 semaines.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">3.</div>
+      <h3>Intégration & généralisation</h3>
+      <p>Connexion à votre TMS, ERP ou WMS existant. Formation des équipes terrain et planification. Déploiement progressif sur l'ensemble de l'activité.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Questions fréquentes</p>
+  <h2>FAQ <em>IA Logistique</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Combien peut-on gagner sur les tournées avec l'IA ?</button>
+      <div class="faq-a">
+        <p>L'optimisation algorithmique des tournées réduit typiquement les kilomètres parcourus de 10 à 25% selon la densité des livraisons et la flexibilité horaire des destinataires. Cela se traduit directement en économies de carburant, d'usure véhicule et d'heures chauffeur — sans recruter de planificateur supplémentaire.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Faut-il un ERP ou TMS pour utiliser l'IA logistique ?</button>
+      <div class="faq-a">
+        <p>Non. L'IA peut fonctionner avec des fichiers Excel de commandes ou des exports basiques de votre système actuel. L'intégration à un TMS ou ERP existant (Sage, Cegid, Generix) est possible mais pas obligatoire pour démarrer. Nous adaptons l'approche à votre maturité digitale.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">L'IA peut-elle gérer les contraintes spécifiques de livraison ?</button>
+      <div class="faq-a">
+        <p>Oui. Les algorithmes d'optimisation intègrent vos contraintes métier : fenêtres de livraison, capacité par véhicule, compétences chauffeur, zones géographiques, priorités client. Plus vos contraintes sont documentées, meilleure sera l'optimisation. L'audit initial permet de les capturer exhaustivement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-block">
+    <p class="section-label">Passez à l'action</p>
+    <h2>Audit <em>logistique IA</em> gratuit</h2>
+    <p>En 45 minutes, nous analysons vos flux actuels et estimons le gain potentiel de l'optimisation IA sur vos tournées et vos stocks. Sans engagement.</p>
+    <a href="/#audit" class="cta-btn">Demander l'audit gratuit →</a>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Autres secteurs</p>
+  <h2>Nos <em>expertises sectorielles</em></h2>
+  <div class="related-grid">
+    <a href="/industrie/" class="related-card">
+      <div class="tag">Industrie</div>
+      <h3>IA pour l'industrie PACA — Maintenance prédictive & contrôle qualité</h3>
+    </a>
+    <a href="/immobilier/" class="related-card">
+      <div class="tag">Immobilier</div>
+      <h3>IA pour l'immobilier — Scoring locataires & gestion documentaire</h3>
+    </a>
+    <a href="/automatisation/" class="related-card">
+      <div class="tag">Service</div>
+      <h3>Automatisation des processus — No-code & RPA pour PME</h3>
+    </a>
+    <a href="/microsoft-copilot/" class="related-card">
+      <div class="tag">Service</div>
+      <h3>Microsoft Copilot — Déploiement & formation pour PME</h3>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AIAIX</div>
+    <div class="footer-links">
+      <a href="/">Accueil</a>
+      <a href="/#services">Services</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#audit">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 AIAIX — Aix-en-Provence, PACA — <a href="mailto:contact@aiaix.fr">contact@aiaix.fr</a></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!expanded) {
+      btn.setAttribute('aria-expanded', 'true');
+      btn.nextElementSibling.classList.add('open');
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,3 +1,51 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/aiaix.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/marseille"
+  to = "/marseille/"
+  status = 301
+
+[[redirects]]
+  from = "/toulon"
+  to = "/toulon/"
+  status = 301
+
+[[redirects]]
+  from = "/avignon"
+  to = "/avignon/"
+  status = 301
+
+[[redirects]]
+  from = "/nice"
+  to = "/nice/"
+  status = 301
+
+[[redirects]]
+  from = "/sante"
+  to = "/sante/"
+  status = 301
+
+[[redirects]]
+  from = "/btp"
+  to = "/btp/"
+  status = 301
+
+[[redirects]]
+  from = "/commerce"
+  to = "/commerce/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -7,3 +55,35 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.clarity.ms; frame-ancestors 'none';"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/blog/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/blog/**"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "application/xml; charset=UTF-8"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    Content-Type = "image/svg+xml"

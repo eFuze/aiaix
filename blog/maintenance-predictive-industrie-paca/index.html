@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Maintenance prédictive en industrie PACA : guide complet 2026 | AIAIX</title>
+  <meta name="description" content="Comment les PME industrielles de PACA (Rousset, Gardanne, Vitrolles, Aubagne) déploient la maintenance prédictive par IA pour réduire leurs arrêts machines de 30 à 50%. Guide technique complet : capteurs IoT, modèles ML, ROI calculé." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.aiaix.fr/blog/maintenance-predictive-industrie-paca/" />
+  <meta name="author" content="Alexis Santacana — AIAIX" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.aiaix.fr/blog/maintenance-predictive-industrie-paca/" />
+  <meta property="og:title" content="Maintenance prédictive en industrie PACA : guide complet 2026" />
+  <meta property="og:description" content="Capteurs IoT, modèles ML, ROI calculé. Comment les PMI de PACA réduisent leurs arrêts machines de 30 à 50% avec la maintenance prédictive par IA." />
+  <meta property="og:image" content="https://www.aiaix.fr/og-image.svg" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="article:published_time" content="2026-03-07" />
+  <meta property="article:author" content="Alexis Santacana" />
+  <meta property="article:section" content="Industrie" />
+  <meta property="article:tag" content="maintenance prédictive industrie" />
+  <meta property="article:tag" content="IoT usine PACA" />
+  <meta property="article:tag" content="ML maintenance préventive" />
+  <meta property="article:tag" content="réduire pannes machines PME" />
+  <meta property="article:tag" content="industrie Rousset Gardanne IA" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Maintenance prédictive en industrie PACA : guide complet 2026" />
+  <meta name="twitter:description" content="Capteurs IoT, modèles ML, ROI calculé. Le guide complet pour PMI industrielles de PACA." />
+  <meta name="twitter:image" content="https://www.aiaix.fr/og-image.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Maintenance prédictive en industrie PACA : guide complet 2026",
+    "description": "Comment les PME industrielles de PACA déploient la maintenance prédictive par IA pour réduire leurs arrêts machines de 30 à 50%. Guide technique complet : capteurs IoT, modèles ML, ROI calculé.",
+    "author": {
+      "@type": "Person",
+      "name": "Alexis Santacana",
+      "jobTitle": "Fondateur & Data Scientist",
+      "url": "https://www.aiaix.fr",
+      "alumniOf": {"@type": "EducationalOrganization", "name": "ENSAE Paris"}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AIAIX",
+      "url": "https://www.aiaix.fr",
+      "logo": {"@type": "ImageObject", "url": "https://www.aiaix.fr/og-image.svg"}
+    },
+    "datePublished": "2026-03-07",
+    "dateModified": "2026-03-07",
+    "url": "https://www.aiaix.fr/blog/maintenance-predictive-industrie-paca/",
+    "image": "https://www.aiaix.fr/og-image.svg",
+    "articleSection": "Industrie",
+    "keywords": ["maintenance prédictive industrie", "IoT capteurs usine", "machine learning panne machines", "industrie PACA IA", "réduire arrêts production"],
+    "wordCount": "3800",
+    "inLanguage": "fr-FR",
+    "mainEntityOfPage": "https://www.aiaix.fr/blog/maintenance-predictive-industrie-paca/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Nos machines ont 15-20 ans et n'ont pas de connectivité native. Peut-on quand même faire de la maintenance prédictive ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, c'est même le cas le plus fréquent en PMI. Les capteurs IoT se posent en retrofit sur des machines existantes — accéléromètre magnétique sur un moteur, clip ampèremètre sur un câble d'alimentation, sonde de température. Aucune modification de la machine n'est nécessaire. Le seul prérequis : l'accès à une prise électrique ou une connexion réseau à proximité pour la gateway."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien de données historiques faut-il pour entraîner le modèle ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pour un modèle de détection d'anomalies, 4 à 8 semaines de données en fonctionnement normal suffisent pour établir la baseline. Si vous avez des logs historiques de pannes (rapports de maintenance, GMAO), c'est un atout pour entraîner un modèle de classification plus précis. Sans historique de pannes, un modèle non supervisé (Isolation Forest, Autoencoder) peut détecter les anomalies dès la collecte des données normales."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il un data scientist en interne pour faire tourner ça ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non pour la phase d'exploitation. Une fois déployé, le système fonctionne de manière autonome : collecte des données, calcul du score de santé, envoi des alertes. Un technicien maintenance peut interpréter les alertes sans compétence data. En revanche, la configuration initiale nécessite une expertise data science — c'est le rôle d'AIAIX lors du déploiement, avec un transfert de compétences pour les ajustements futurs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La maintenance prédictive fonctionne-t-elle pour tous les types de machines ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Elle est particulièrement efficace pour les machines tournantes (moteurs, pompes, compresseurs, ventilateurs, convoyeurs). Elle est moins directement applicable aux défaillances électroniques soudaines ou aux défauts liés à des erreurs humaines. En pratique, 70 à 80% des pannes dans une PMI sont prédictibles avec les bons capteurs."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23080808'/><text x='50%25' y='52%25' font-family='sans-serif' font-size='13' font-weight='700' fill='%23c8a96e' text-anchor='middle' dominant-baseline='central'>AI</text></svg>">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B77KRLWRJQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B77KRLWRJQ');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black: #080808; --off-black: #0f0f0f; --charcoal: #161616;
+      --border: #272727; --border-light: #333; --muted: #777; --light: #888;
+      --silver: #bbb; --white: #f8f6f2; --gold: #c8a96e; --gold-light: #dfc08a;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); font-weight: 300; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      padding: 20px 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(8,8,8,0.96); backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.12em; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 2px; }
+    .logo-ai { color: var(--gold); }
+    .logo-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; margin: 0 3px; margin-bottom: 5px; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 28px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; transition: all 0.3s; }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+    /* LAYOUT ARTICLE + SIDEBAR */
+    .page-layout {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 280px;
+      gap: 80px; padding: 80px 40px 120px;
+      align-items: start;
+    }
+
+    /* SIDEBAR sticky */
+    .sidebar { position: sticky; top: 100px; }
+    .toc {
+      background: var(--off-black); border: 1px solid var(--border);
+      border-left: 2px solid var(--gold);
+      padding: 28px 28px;
+    }
+    .toc-title { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .toc-title::before { content:''; width: 24px; height: 1px; background: var(--gold); }
+    .toc ol { list-style: none; display: flex; flex-direction: column; gap: 0; counter-reset: toc-counter; }
+    .toc li { counter-increment: toc-counter; }
+    .toc a {
+      display: block; padding: 10px 0;
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s, padding-left 0.2s;
+      display: flex; gap: 10px; align-items: baseline;
+    }
+    .toc a::before { content: counter(toc-counter, decimal-leading-zero); font-family: var(--font-display); font-size: 16px; color: var(--border-light); flex-shrink: 0; transition: color 0.2s; }
+    .toc a:hover { color: var(--white); padding-left: 4px; }
+    .toc a:hover::before { color: var(--gold); }
+    .toc li:last-child a { border-bottom: none; }
+
+    .sidebar-cta {
+      margin-top: 28px; background: var(--charcoal);
+      border-top: 2px solid var(--gold); padding: 28px;
+    }
+    .sidebar-cta-title { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.05em; color: var(--white); margin-bottom: 12px; }
+    .sidebar-cta p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .btn-gold-sm { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; background: var(--gold); color: var(--black); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.3s; width: 100%; justify-content: center; }
+    .btn-gold-sm:hover { background: var(--gold-light); }
+
+    /* ARTICLE */
+    .breadcrumb {
+      font-size: 12px; letter-spacing: 0.08em; color: var(--muted);
+      margin-bottom: 40px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb-sep { color: var(--border-light); }
+
+    .article-meta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .meta-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 12px; border: 1px solid rgba(200,169,110,0.4); color: var(--gold); }
+    .meta-info { font-size: 12px; color: var(--muted); }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1; letter-spacing: 0.03em;
+      color: var(--white); margin-bottom: 28px;
+    }
+    h1 em { font-family: var(--font-serif); font-style: italic; color: var(--gold); }
+
+    .article-intro {
+      font-size: 18px; color: var(--silver); line-height: 1.85;
+      margin-bottom: 56px; padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-intro strong { color: var(--white); font-weight: 400; }
+
+    /* Article body */
+    .article-body h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 42px);
+      letter-spacing: 0.04em; color: var(--white);
+      margin: 64px 0 20px; line-height: 1.05;
+      padding-top: 16px;
+    }
+    .article-body h3 {
+      font-size: 17px; font-weight: 400; color: var(--white);
+      margin: 36px 0 14px; padding-left: 18px;
+      border-left: 2px solid var(--gold);
+    }
+    .article-body h4 {
+      font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); margin: 28px 0 10px;
+    }
+    .article-body p { font-size: 15px; color: var(--light); line-height: 1.85; margin-bottom: 18px; }
+    .article-body strong { color: var(--white); font-weight: 400; }
+    .article-body a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(200,169,110,0.3); transition: border-color 0.2s; }
+    .article-body a:hover { border-color: var(--gold); }
+
+    .article-body ul, .article-body ol {
+      margin: 16px 0 24px; padding-left: 0;
+      display: flex; flex-direction: column; gap: 10px; list-style: none;
+    }
+    .article-body ul li { padding-left: 22px; position: relative; font-size: 15px; color: var(--light); line-height: 1.7; }
+    .article-body ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 2px; }
+    .article-body ol { counter-reset: ol-counter; }
+    .article-body ol li { padding-left: 44px; position: relative; font-size: 15px; color: var(--light); line-height: 1.7; }
+    .article-body ol li::before {
+      counter-increment: ol-counter; content: counter(ol-counter);
+      position: absolute; left: 0;
+      font-family: var(--font-display); font-size: 24px; color: var(--gold);
+      line-height: 1; top: -2px;
+    }
+
+    /* Key stat */
+    .key-stat {
+      background: var(--off-black); border-left: 3px solid var(--gold);
+      padding: 28px 36px; margin: 40px 0;
+      display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+    }
+    .key-stat-num { font-family: var(--font-display); font-size: 64px; line-height: 1; color: var(--gold); letter-spacing: 0.04em; flex-shrink: 0; }
+    .key-stat-text { font-size: 14px; color: var(--light); line-height: 1.7; }
+    .key-stat-text strong { color: var(--white); font-weight: 400; }
+
+    /* Callout */
+    .callout {
+      background: var(--charcoal); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); padding: 28px 32px; margin: 32px 0;
+      font-size: 14px; color: var(--light); line-height: 1.8;
+    }
+    .callout strong { color: var(--gold); font-weight: 400; }
+    .callout-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+
+    /* Warning callout */
+    .warning {
+      background: rgba(200,169,110,0.05); border: 1px solid rgba(200,169,110,0.2);
+      padding: 24px 28px; margin: 28px 0;
+      font-size: 14px; color: var(--light); line-height: 1.8;
+    }
+    .warning-icon { font-size: 16px; margin-right: 8px; }
+
+    /* Tool table */
+    .tool-table { width: 100%; border-collapse: collapse; margin: 24px 0 36px; font-size: 13px; overflow-x: auto; display: block; }
+    .tool-table th { background: var(--off-black); padding: 14px 16px; text-align: left; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); border-bottom: 2px solid var(--gold); white-space: nowrap; }
+    .tool-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--light); vertical-align: top; line-height: 1.55; }
+    .tool-table tr:last-child td { border-bottom: none; }
+    .tool-table tr:hover td { background: var(--off-black); }
+    .tool-name { color: var(--white); font-weight: 400; }
+    .tool-price { color: var(--gold); white-space: nowrap; font-family: var(--font-display); font-size: 16px; letter-spacing: 0.04em; }
+    .tool-best { display: inline-block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; padding: 2px 8px; background: rgba(200,169,110,0.12); color: var(--gold); margin-left: 6px; }
+
+    /* Workflow steps */
+    .workflow { display: flex; flex-direction: column; gap: 0; margin: 32px 0; }
+    .workflow-step {
+      display: grid; grid-template-columns: 48px 1fr;
+      gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .workflow-step:last-child { border-bottom: none; }
+    .step-n { font-family: var(--font-display); font-size: 36px; line-height: 1; color: var(--border-light); }
+    .step-name { font-size: 14px; font-weight: 400; color: var(--white); margin-bottom: 6px; }
+    .step-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .step-tool { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--border-light); color: var(--muted); }
+
+    /* ROI box */
+    .roi-box { background: var(--off-black); border: 1px solid var(--border); border-top: 2px solid var(--gold); padding: 36px; margin: 40px 0; }
+    .roi-box-title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 20px; }
+    .roi-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; gap: 16px; }
+    .roi-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .roi-label { color: var(--muted); }
+    .roi-value { font-family: var(--font-display); font-size: 20px; color: var(--white); letter-spacing: 0.04em; white-space: nowrap; }
+    .roi-value.positive { color: var(--gold); }
+    .roi-note { font-size: 11px; color: var(--muted); margin-top: 16px; font-style: italic; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; margin: 24px 0; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; background: none; border: none; cursor: pointer; padding: 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
+    .faq-q-text { font-size: 15px; font-weight: 400; color: var(--white); font-family: var(--font-body); }
+    .faq-q-icon { width: 28px; height: 28px; flex-shrink: 0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 18px; transition: all 0.3s; }
+    .faq-item.open .faq-q-icon { transform: rotate(45deg); border-color: var(--gold); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-item.open .faq-a { max-height: 400px; }
+    .faq-a-inner { padding-bottom: 28px; font-size: 14px; color: var(--muted); line-height: 1.85; }
+
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+    .check-row { display: flex; gap: 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .check-row:last-child { border-bottom: none; }
+    .check-box { width: 18px; height: 18px; flex-shrink: 0; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .check-box span { font-size: 9px; color: var(--gold); }
+    .check-text { font-size: 14px; color: var(--light); line-height: 1.6; }
+    .check-text strong { color: var(--white); font-weight: 400; }
+
+    /* CTA inline */
+    .cta-inline { background: var(--charcoal); border-top: 2px solid var(--gold); padding: 40px; margin: 56px 0; text-align: center; }
+    .cta-inline h3 { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.04em; color: var(--white); margin-bottom: 12px; }
+    .cta-inline p { font-size: 14px; color: var(--light); margin-bottom: 24px; line-height: 1.7; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: var(--gold); color: var(--black); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.3s; border: none; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); border: none; }
+
+    /* Author */
+    .author-box { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; gap: 24px; align-items: start; }
+    .author-avatar { width: 56px; height: 56px; flex-shrink: 0; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 20px; color: var(--gold); }
+    .author-name { font-size: 14px; color: var(--white); margin-bottom: 4px; }
+    .author-role { font-size: 11px; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.06em; }
+    .author-bio { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* Related */
+    .related-section { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .related-title { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.06em; color: var(--white); margin-bottom: 24px; }
+
+    /* Footer */
+    footer { background: var(--black); border-top: 1px solid var(--border); padding: 40px 56px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.12em; color: var(--white); text-decoration: none; }
+    .footer-logo span { color: var(--gold); }
+    .footer-links-row { display: flex; gap: 28px; list-style: none; }
+    .footer-links-row a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links-row a:hover { color: var(--white); }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .page-layout { grid-template-columns: 1fr; gap: 48px; padding: 60px 32px 80px; }
+      .sidebar { position: static; }
+      .toc { display: none; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .page-layout { padding: 48px 20px 64px; }
+      .key-stat { flex-direction: column; gap: 8px; }
+      .key-stat-num { font-size: 48px; }
+      footer { padding: 28px 20px; flex-direction: column; gap: 16px; }
+      .footer-links-row { flex-wrap: wrap; gap: 12px; }
+      .roi-row { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Navigation principale">
+    <a href="/" class="logo"><span class="logo-ai">AI</span><div class="logo-dot"></div>AIX</a>
+    <ul class="nav-links">
+      <li><a href="/#offres">Offres</a></li>
+      <li><a href="/#methode">Méthode</a></li>
+      <li><a href="/#secteurs">Secteurs</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+    <a href="/#contact" class="nav-cta">Audit gratuit →</a>
+  </nav>
+
+  <main>
+    <div class="page-layout">
+
+      <!-- ARTICLE PRINCIPAL -->
+      <article>
+
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="/">AIAIX</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="/blog/">Blog</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Maintenance prédictive industrie PACA</span>
+        </nav>
+
+        <div class="article-meta">
+          <span class="meta-tag">Industrie</span>
+          <span class="meta-info">7 mars 2026</span>
+          <span class="meta-info">· 13 min de lecture</span>
+          <span class="meta-info">· Par Alexis Santacana</span>
+        </div>
+
+        <h1>Maintenance prédictive en industrie PACA : guide complet <em>2026</em></h1>
+
+        <p class="article-intro">
+          Un arrêt non planifié de machine coûte entre <strong>5 000 et 50 000€ par heure</strong> selon la criticité de l'équipement — source : ARC Advisory Group. Pour une PMI de la zone industrielle de Rousset, Gardanne ou Vitrolles, avec des machines travaillant en flux tendu, même une heure d'arrêt non prévu peut désorganiser une semaine de production. La maintenance prédictive par IA permet de <strong>réduire ces arrêts de 30 à 50%</strong> en anticipant les défaillances 2 à 6 semaines à l'avance. Ce guide détaille comment déployer concrètement un tel système dans une PMI industrielle : capteurs IoT à poser, algorithmes ML à utiliser, étapes de déploiement, et ROI calculé sur un cas réel de 60 personnes.
+        </p>
+
+        <div class="article-body">
+
+          <!-- ============================================================ -->
+          <h2 id="urgence">1. POURQUOI LA MAINTENANCE PRÉDICTIVE EST DEVENUE URGENTE EN 2026</h2>
+
+          <p>L'industrie en région PACA fait face en 2026 à une double pression qui rend l'optimisation de la maintenance particulièrement critique. D'un côté, la <strong>concurrence internationale sur les coûts</strong> — les PMI de microélectronique autour de Rousset, de mécanique de précision dans la zone d'Aix-Gardanne, ou de pharma-chimie sur Vitrolles et Aubagne ne peuvent plus absorber des arrêts de production non planifiés comme une variable d'ajustement normale. De l'autre, la <strong>difficulté croissante à recruter des techniciens de maintenance expérimentés</strong> : les profils capables de diagnostiquer une panne imminente à l'oreille ou au toucher sont rares, vieillissants, et très sollicités.</p>
+
+          <p>Ces deux contraintes simultanées créent un besoin réel pour des systèmes capables de surveiller l'état des machines en continu, sans dépendre uniquement de l'expertise humaine.</p>
+
+          <div class="key-stat">
+            <div class="key-stat-num">30–50%</div>
+            <div class="key-stat-text">
+              <strong>Réduction des arrêts non planifiés avec la maintenance prédictive par IA</strong><br>
+              Source : McKinsey Manufacturing Survey. Ce chiffre est cohérent avec les résultats observés dans des PMI industrielles ayant déployé des systèmes IoT + ML sur leurs équipements critiques. La fourchette haute (50%) correspond aux cas avec un bon historique de données et des machines à défaillances bien caractérisées.
+            </div>
+          </div>
+
+          <p>Ce qui a changé structurellement, c'est le <strong>coût des capteurs IoT</strong>. Il a chuté de plus de 80% en 10 ans. Un accéléromètre industriel coûtait 800 à 1 500€ il y a une décennie — il coûte aujourd'hui 50 à 200€. Cette démocratisation du matériel, combinée à la maturité des plateformes cloud et des algorithmes de machine learning, a rendu accessible aux PMI ce qui était auparavant réservé aux grands groupes comme Airbus, Safran ou STMicroelectronics.</p>
+
+          <div class="callout">
+            <div class="callout-title">Ce qui a changé pour les PMI</div>
+            La maintenance prédictive n'est plus réservée à Airbus ou STMicro. Une PMI de 80 personnes avec 10 machines critiques peut aujourd'hui déployer un système complet pour <strong>30 000 à 80 000€</strong> — avec un ROI typique en 12 à 18 mois. Le facteur limitant n'est plus le coût de la technologie : c'est l'accompagnement méthodologique pour identifier les bons capteurs, les bons modèles, et les bons seuils d'alerte.
+          </div>
+
+          <p>Le contexte réglementaire joue également : les normes ISO 55000 (gestion des actifs) et les exigences croissantes des donneurs d'ordre en matière de traçabilité de la production poussent les PMI à formaliser et instrumenter leur maintenance. La maintenance prédictive répond à ces deux besoins simultanément.</p>
+
+          <!-- ============================================================ -->
+          <h2 id="niveaux">2. LES 3 NIVEAUX DE MAINTENANCE : CURATIVE, PRÉVENTIVE, PRÉDICTIVE</h2>
+
+          <p>Avant de parler technologie, il faut comprendre où se situe la maintenance prédictive dans le spectre des approches de maintenance industrielle, et pourquoi elle est structurellement supérieure aux deux autres pour les équipements critiques.</p>
+
+          <h3>Maintenance curative — on répare quand ça tombe</h3>
+
+          <p>C'est le mode le plus simple et le plus répandu dans les PMI qui n'ont pas encore structuré leur maintenance. On intervient après la panne, point. Si la machine s'arrête, on appelle le technicien ou le fabricant.</p>
+
+          <p><strong>Avantages :</strong> aucun investissement préventif, pas de process à gérer, simple en apparence.</p>
+
+          <p><strong>Réalité des coûts :</strong> une panne non planifiée génère en cascade des coûts souvent sous-estimés :</p>
+          <ul>
+            <li>Production immobilisée : 2 à 10 jours d'arrêt selon la disponibilité des pièces</li>
+            <li>Pièces commandées en urgence : surcoût de 30 à 50% par rapport aux prix catalogue</li>
+            <li>Heures supplémentaires des techniciens appelés en urgence, souvent le week-end</li>
+            <li>Dommages en cascade : une panne de roulement non traitée peut détruire l'arbre, le carter, et les équipements adjacents — multipliant par 5 le coût de la réparation initiale</li>
+            <li>Pénalités client pour retard de livraison dans les secteurs à flux tendus</li>
+          </ul>
+
+          <h3>Maintenance préventive — on révise selon un calendrier fixe</h3>
+
+          <p>C'est l'approche structurée classique : on remplace les pièces d'usure et on révise les équipements selon un calendrier prédéfini — toutes les 1 000 heures de fonctionnement, tous les 6 mois, etc. C'est le standard dans la majorité des PMI qui ont une GMAO (logiciel de gestion de maintenance).</p>
+
+          <p><strong>Avantages :</strong> planifiable, réduit les pannes catastrophiques, facilite la gestion des stocks de pièces.</p>
+
+          <p><strong>Limites structurelles :</strong> l'intervalle de maintenance est le même pour toutes les machines du même type, indépendamment de leurs conditions réelles d'utilisation. Une pompe qui tourne 20h/jour dans un environnement poussiéreux et chaud s'use trois fois plus vite qu'une pompe identique tournant 8h/jour en salle climatisée — mais les deux sont révisées selon le même calendrier.</p>
+
+          <p>Le résultat : en moyenne, <strong>20 à 30% des pièces remplacées lors d'une maintenance préventive sont encore en bon état</strong>. Sur-maintenance d'un côté, sous-maintenance de l'autre — selon que l'intervalle est trop court ou trop long par rapport à l'usure réelle.</p>
+
+          <h3>Maintenance prédictive — on intervient quand les données l'indiquent</h3>
+
+          <p>La maintenance prédictive surveille en continu l'état réel de chaque machine via des capteurs, et déclenche une intervention uniquement quand les données indiquent une dégradation effective. C'est une maintenance basée sur l'état, non sur un calendrier arbitraire.</p>
+
+          <p><strong>Ce qu'elle apporte :</strong></p>
+          <ul>
+            <li>Anticipation des pannes 2 à 6 semaines à l'avance — temps suffisant pour planifier l'intervention sans urgence</li>
+            <li>Réduction des coûts de maintenance : on n'intervient que quand c'est nécessaire</li>
+            <li>Optimisation des stocks de pièces : on sait quand on aura besoin de quoi</li>
+            <li>Capitalisation de la connaissance machine : les données collectées deviennent un actif industriel</li>
+          </ul>
+
+          <p><strong>Prérequis :</strong> capteurs IoT sur les machines + modèle ML pour analyser les signaux. C'est précisément ce que détaille la suite de ce guide.</p>
+
+          <!-- ============================================================ -->
+          <h2 id="fonctionnement">3. COMMENT FONCTIONNE LA MAINTENANCE PRÉDICTIVE PAR IA</h2>
+
+          <p>Un système de maintenance prédictive repose sur une architecture en 4 couches, de la machine physique jusqu'au tableau de bord du responsable maintenance.</p>
+
+          <h3>Architecture type en 4 couches</h3>
+
+          <p><strong>Couche 1 — Capteurs IoT :</strong> des capteurs physiques posés sur les machines mesurent en continu des grandeurs physiques : vibrations, température, courant électrique consommé, pression, débit. Ces données sont la matière première du système. Sans capteurs, pas de données ; sans données, pas de modèle.</p>
+
+          <p><strong>Couche 2 — Gateway de collecte :</strong> les données des capteurs sont agrégées par une gateway industrielle (boîtier électronique local) qui les transmet vers le cloud ou les traite localement (edge computing). Le traitement en edge est préférable quand la connectivité réseau est limitée ou quand la latence doit être minimale pour des alertes temps réel.</p>
+
+          <p><strong>Couche 3 — Plateforme de stockage et traitement :</strong> les données arrivent dans une base de données temporelles (time series database) comme InfluxDB ou Azure Time Series Insights, optimisée pour stocker et interroger des séries chronologiques. C'est ici que résident les données historiques et que le modèle ML est entraîné.</p>
+
+          <p><strong>Couche 4 — Modèle ML + alertes + dashboard :</strong> le modèle analyse en continu les nouvelles données, calcule un score de santé pour chaque machine, et déclenche des alertes à des seuils prédéfinis. Un dashboard (Power BI, Grafana) visualise l'état de toutes les machines en temps réel.</p>
+
+          <h3>Les algorithmes ML utilisés en pratique</h3>
+
+          <p>Trois familles d'algorithmes couvrent 90% des besoins en maintenance prédictive industrielle :</p>
+
+          <ul>
+            <li><strong>Détection d'anomalies (Isolation Forest, LSTM Autoencoder) :</strong> ces algorithmes apprennent le comportement normal de la machine pendant une phase de collecte, puis détectent les déviations statistiques. Utilisables sans historique de pannes — idéal pour démarrer.</li>
+            <li><strong>Classification d'état (Random Forest, XGBoost) :</strong> quand on dispose d'un historique de pannes étiquetées (log de maintenance passé), ces algorithmes apprennent à catégoriser l'état de la machine — normal, dégradé, pré-critique, critique. Plus précis que la détection d'anomalies, mais nécessite des données de pannes historiques.</li>
+            <li><strong>Prédiction de RUL — Remaining Useful Life (réseaux LSTM, modèles de survie) :</strong> l'algorithme estime le temps restant avant la prochaine panne, en heures ou en jours. C'est l'approche la plus sophistiquée et la plus utile pour planifier les interventions avec précision.</li>
+          </ul>
+
+          <div class="callout">
+            <div class="callout-title">Le capteur universel pour commencer</div>
+            Le capteur le plus utile pour démarrer est souvent l'<strong>accéléromètre</strong> (mesure de vibrations). Les roulements, engrenages et pompes génèrent des signatures vibratoires caractéristiques quand ils commencent à s'user — détectables 2 à 6 semaines avant la panne visible à l'oeil nu. Un accéléromètre magnétique se pose en 30 secondes sur n'importe quel moteur sans percer ni modifier la machine. C'est le point d'entrée le plus accessible pour un pilote maintenance prédictive.
+          </div>
+
+          <!-- ============================================================ -->
+          <h2 id="capteurs">4. LES CAPTEURS IoT : PAR OÙ COMMENCER</h2>
+
+          <p>Le choix des capteurs dépend du type de machine à surveiller et du type de défaillance que l'on cherche à anticiper. Voici un référentiel pratique pour une PMI industrielle.</p>
+
+          <table class="tool-table">
+            <thead>
+              <tr>
+                <th>Type de capteur</th>
+                <th>Machines ciblées</th>
+                <th>Prix indicatif</th>
+                <th>Priorité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tool-name">Accéléromètre / vibrations <span class="tool-best">Le plus universel</span></td>
+                <td>Moteurs, pompes, compresseurs, roulements, convoyeurs</td>
+                <td class="tool-price">50–200€</td>
+                <td>★★★★★</td>
+              </tr>
+              <tr>
+                <td class="tool-name">Température (IR ou contact)</td>
+                <td>Moteurs électriques, roulements, câblage, armoires électriques</td>
+                <td class="tool-price">20–80€</td>
+                <td>★★★★☆</td>
+              </tr>
+              <tr>
+                <td class="tool-name">Courant électrique (clip ampèremètre)</td>
+                <td>Tous moteurs électriques (non intrusif, se pose sur le câble)</td>
+                <td class="tool-price">80–300€</td>
+                <td>★★★★☆</td>
+              </tr>
+              <tr>
+                <td class="tool-name">Pression</td>
+                <td>Circuits hydrauliques, pneumatiques, pompes centrifuges</td>
+                <td class="tool-price">50–150€</td>
+                <td>★★★☆☆</td>
+              </tr>
+              <tr>
+                <td class="tool-name">Ultrasons</td>
+                <td>Détection de fuites, usure avancée des roulements</td>
+                <td class="tool-price">200–500€</td>
+                <td>★★★☆☆</td>
+              </tr>
+              <tr>
+                <td class="tool-name">Capteurs acoustiques</td>
+                <td>Engrenages, pompes à vide, turbines</td>
+                <td class="tool-price">150–400€</td>
+                <td>★★★☆☆</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Gateways recommandées pour PMI industrielle</h3>
+
+          <p>La gateway collecte les données des capteurs et les transmet vers la plateforme cloud ou les traite localement. Le choix dépend du nombre de machines, de la connectivité disponible et du niveau de personnalisation souhaité.</p>
+
+          <ul>
+            <li><strong>Raspberry Pi / Arduino :</strong> solution low-cost (200–500€) idéale pour un pilote sur 2–3 machines. Requiert quelques compétences techniques mais reste accessible.</li>
+            <li><strong>Azure IoT Hub :</strong> plateforme Microsoft flexible, s'adapte de 5 à 500 machines. Bonne intégration avec Power BI pour les dashboards. Pricing à l'usage.</li>
+            <li><strong>Bosch Rexroth ActiveAssist :</strong> solution industrielle clé en main avec support constructeur. Idéale pour des PMI qui veulent un système avec garantie et support niveau enterprise.</li>
+            <li><strong>Siemens MindSphere :</strong> plateforme enterprise pour les parcs de plus de 50 machines. Budget conséquent mais intégration native avec les automates Siemens très répandus dans l'industrie PACA.</li>
+          </ul>
+
+          <div class="warning">
+            <span class="warning-icon">⚠</span>
+            <strong>Ne commencez pas par équiper toutes vos machines.</strong> Identifiez vos 3 à 5 machines CRITIQUES — celles dont la panne a le plus d'impact sur la continuité de production. Instrumentez celles-là en priorité. Un pilote ciblé permet de valider le ROI avant de généraliser à l'ensemble du parc. C'est aussi l'approche la plus pédagogique pour convaincre les équipes : un succès concret sur une machine critique vaut mieux qu'un déploiement large mal maîtrisé.
+          </div>
+
+          <!-- ============================================================ -->
+          <h2 id="deploiement">5. DÉPLOIEMENT CONCRET : LE GUIDE EN 5 ÉTAPES</h2>
+
+          <p>Voici le processus que nous appliquons pour déployer un système de maintenance prédictive dans une PMI industrielle de PACA. Il est conçu pour être réalisable avec une équipe maintenance existante, sans recruter de data scientist en interne.</p>
+
+          <div class="workflow">
+            <div class="workflow-step">
+              <div class="step-n">01</div>
+              <div>
+                <div class="step-name">Cartographie des risques — identifier et prioriser</div>
+                <div class="step-desc">Lister toutes les machines de production, estimer pour chacune le coût d'une panne (production arrêtée × durée moyenne de réparation), et identifier les 5 machines dont l'arrêt a le plus d'impact. L'outil : un tableau Excel ou une AMDEC simplifiée (Analyse des Modes de Défaillance, Effets et Criticité). À ce stade, on recueille aussi les retours des techniciens de maintenance sur les machines "qui ont l'air de faire du bruit" ou "qui chauffent un peu plus que d'habitude" — ce sont souvent les premières candidates.</div>
+                <span class="step-tool">Outil : Excel / AMDEC simplifié — Durée : 1 semaine</span>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-n">02</div>
+              <div>
+                <div class="step-name">Instrumentation pilote — poser les capteurs et vérifier la remontée</div>
+                <div class="step-desc">Poser des capteurs de vibration et de température sur les 3 machines les plus critiques. Connecter une gateway (Azure IoT Hub ou Raspberry Pi selon le budget). Vérifier que les données remontent correctement dans la plateforme de stockage. Cette étape technique est déterminante : un capteur mal positionné ou une gateway mal configurée fausse toute la suite. On vérifie aussi la fréquence d'échantillonnage (100–1 000 Hz pour les vibrations, suffisant pour capter les signatures d'usure des roulements).</div>
+                <span class="step-tool">Outil : Azure IoT Hub / InfluxDB — Durée : 1–2 semaines</span>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-n">03</div>
+              <div>
+                <div class="step-name">Collecte de données en phase nominale — établir la baseline</div>
+                <div class="step-desc">Laisser les capteurs tourner pendant 4 à 8 semaines en fonctionnement normal (sans panne) pour collecter les données de référence — ce qu'on appelle la "baseline". C'est l'étape la plus longue mais indispensable : le modèle ML apprendra à partir de ces données ce que signifie un fonctionnement normal pour cette machine spécifique dans ses conditions réelles d'utilisation. Si des pannes surviennent pendant cette période, on les documente soigneusement — elles serviront à valider le modèle.</div>
+                <span class="step-tool">Outil : InfluxDB / Azure Time Series Insights — Durée : 4–8 semaines</span>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-n">04</div>
+              <div>
+                <div class="step-name">Entraînement du modèle ML — apprendre à détecter les anomalies</div>
+                <div class="step-desc">Utiliser les données collectées pour entraîner un modèle de détection d'anomalies (Isolation Forest en première approche, LSTM Autoencoder si on veut capter des patterns temporels complexes). Si l'entreprise dispose de logs de pannes historiques (rapports GMAO, bons d'intervention), on entraîne en complément un modèle de classification d'état plus précis. Le modèle est validé sur des données historiques connues avant d'être déployé en production.</div>
+                <span class="step-tool">Outil : Python / Azure ML / scikit-learn — Durée : 2–4 semaines</span>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-n">05</div>
+              <div>
+                <div class="step-name">Dashboard et alertes — mettre le score de santé dans les mains des techniciens</div>
+                <div class="step-desc">Créer un tableau de bord (Power BI ou Grafana) visualisant le score de santé de chaque machine en temps réel, l'historique des vibrations/température/courant, et les alertes actives. Configurer trois niveaux d'alerte : 70% de probabilité de panne (surveillance renforcée, planifier l'inspection), 85% (préparer la pièce de rechange, planifier l'arrêt sous 2 semaines), 95% (arrêt planifié urgent sous 48–72h). Ces alertes sont envoyées par email et SMS aux techniciens et au responsable maintenance.</div>
+                <span class="step-tool">Outil : Power BI / Grafana — Durée : 1–2 semaines</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">Durée totale et accompagnement</div>
+            De la cartographie des risques au premier dashboard opérationnel, comptez <strong>3 à 5 mois</strong> en incluant la phase de collecte de baseline. Le travail réel de configuration et développement (étapes 1, 2, 4, 5) représente 6 à 10 semaines — c'est la phase de collecte (étape 3) qui impose la durée totale. Pendant cette phase, AIAIX suit à distance la qualité des données et prépare les modèles.
+          </div>
+
+          <div class="cta-inline">
+            <h3>VOTRE PARC MACHINE A BESOIN D'UN DIAGNOSTIC ?</h3>
+            <p>En 2 heures d'audit sur site, on identifie vos machines les plus critiques, on évalue la faisabilité technique et on vous donne une estimation précise du ROI. Gratuit, sans engagement, avec un rapport écrit.</p>
+            <a href="/#contact" class="btn-gold">Réserver mon audit gratuit →</a>
+          </div>
+
+          <!-- ============================================================ -->
+          <h2 id="roi">6. ROI ET RÉSULTATS MESURÉS EN PME INDUSTRIELLE</h2>
+
+          <p>Voici un calcul de ROI détaillé pour une PMI industrielle typique de la région PACA — 60 personnes, secteur mécanique de précision, 5 machines critiques (fraiseuses CNC, tours, centres d'usinage).</p>
+
+          <div class="roi-box">
+            <div class="roi-box-title">PMI INDUSTRIELLE · 60 PERSONNES · 5 MACHINES CRITIQUES</div>
+            <div class="roi-row"><span class="roi-label">Capteurs (5 machines × 3 capteurs × 100€ moy.)</span><span class="roi-value">1 500 €</span></div>
+            <div class="roi-row"><span class="roi-label">Gateway + connectivité réseau</span><span class="roi-value">3 000 €</span></div>
+            <div class="roi-row"><span class="roi-label">Développement modèle ML + dashboard</span><span class="roi-value">25 000 €</span></div>
+            <div class="roi-row"><span class="roi-label">Formation équipe maintenance (2 jours)</span><span class="roi-value">3 000 €</span></div>
+            <div class="roi-row"><span class="roi-label"><strong>Total investissement</strong></span><span class="roi-value">32 500 €</span></div>
+            <div class="roi-row"><span class="roi-label">3 pannes évitées × 15 000€ (arrêt + réparation urgence)</span><span class="roi-value positive">45 000 €/an</span></div>
+            <div class="roi-row"><span class="roi-label">Réduction sur-maintenance (pièces remplacées inutilement)</span><span class="roi-value positive">8 000 €/an</span></div>
+            <div class="roi-row"><span class="roi-label">Réduction heures sup maintenance urgence</span><span class="roi-value positive">6 000 €/an</span></div>
+            <div class="roi-row"><span class="roi-label"><strong>Total gains annuels</strong></span><span class="roi-value positive">59 000 €/an</span></div>
+            <div class="roi-row"><span class="roi-label">ROI première année</span><span class="roi-value positive">1,8×</span></div>
+            <div class="roi-row"><span class="roi-label">Amortissement de l'investissement</span><span class="roi-value positive">7 mois</span></div>
+            <p class="roi-note">* Ces chiffres sont conservateurs et basés sur 3 pannes évitées par an, soit une réduction de 30% sur une base de 10 pannes/an — en dessous du benchmark industrie (40 à 50%). Les pannes évitées sont valorisées à 15 000€, ce qui correspond à une machine arrêtée 1 jour avec réparation en urgence dans la zone Aix/Gardanne. Résultats réels variables selon le contexte.</p>
+          </div>
+
+          <h3>Ce que ne capture pas ce calcul</h3>
+
+          <p>Le ROI calculé ci-dessus est conservateur car il ne valorise pas plusieurs gains réels :</p>
+          <ul>
+            <li><strong>Gain de compétitivité :</strong> la fiabilité accrue permet de prendre des engagements de délai plus fermes auprès des clients — un avantage commercial difficile à quantifier mais réel</li>
+            <li><strong>Capitalisation des données machine :</strong> les données collectées deviennent un actif durable. Après 2 ans, le modèle est affiné et la précision de prédiction augmente encore</li>
+            <li><strong>Valorisation à la revente :</strong> une PMI avec un système de maintenance prédictive opérationnel a une valorisation supérieure lors d'une cession (actif immatériel, processus structurés)</li>
+            <li><strong>Conformité ISO 55001 :</strong> certains donneurs d'ordre imposent des exigences de gestion des actifs — le système de maintenance prédictive y contribue directement</li>
+          </ul>
+
+          <!-- ============================================================ -->
+          <h2 id="faq">7. FAQ — LES QUESTIONS QUE NOUS POSENT LES INDUSTRIELS DE PACA</h2>
+
+          <div class="faq-list">
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span class="faq-q-text">Nos machines ont 15–20 ans et n'ont pas de connectivité native. Peut-on quand même faire de la maintenance prédictive ?</span>
+                <div class="faq-q-icon">+</div>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">Oui, et c'est même le cas le plus fréquent dans les PMI que nous accompagnons en PACA. Les capteurs IoT se posent en retrofit sur des machines existantes, quelle que soit leur ancienneté : accéléromètre magnétique sur un moteur (pose en 30 secondes, sans perçage), clip ampèremètre pincé sur un câble d'alimentation, sonde de température adhésive sur un roulement. Aucune modification de la machine n'est nécessaire. Le seul prérequis : l'accès à une prise électrique 220V ou une connexion réseau à proximité pour alimenter et connecter la gateway. Des machines des années 1990 peuvent parfaitement être instrumentées avec des capteurs modernes.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span class="faq-q-text">Combien de données historiques faut-il pour entraîner le modèle ?</span>
+                <div class="faq-q-icon">+</div>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">Pour un modèle de détection d'anomalies (l'approche de départ recommandée), 4 à 8 semaines de données en fonctionnement normal suffisent pour établir une baseline fiable. Si vous avez des logs historiques de pannes — rapports de maintenance manuscrits, bons d'intervention, exports GMAO — c'est un atout précieux pour entraîner un modèle de classification d'état plus précis. Sans aucun historique de pannes, un modèle non supervisé (Isolation Forest ou Autoencoder) est capable de détecter les anomalies dès que la collecte des données normales est terminée. On commence toujours sans attendre.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span class="faq-q-text">Faut-il un data scientist en interne pour faire tourner ça au quotidien ?</span>
+                <div class="faq-q-icon">+</div>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">Non, pas pour la phase d'exploitation quotidienne. Une fois le système déployé et validé, il fonctionne de manière autonome : collecte des données en continu, calcul du score de santé toutes les heures, envoi automatique des alertes par email et SMS. Un technicien de maintenance peut parfaitement interpréter les alertes et décider des actions à mener sans compétence data science. En revanche, la configuration initiale du système (choix des algorithmes, calibration des seuils, validation du modèle) nécessite une expertise data science — c'est précisément le rôle d'AIAIX lors du déploiement. Nous assurons également un transfert de compétences pour que votre équipe puisse ajuster les seuils d'alerte et réentraîner le modèle si nécessaire.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span class="faq-q-text">La maintenance prédictive fonctionne-t-elle pour tous les types de machines ?</span>
+                <div class="faq-q-icon">+</div>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">Elle est particulièrement efficace pour les machines tournantes : moteurs électriques, pompes centrifuges, compresseurs, ventilateurs industriels, convoyeurs, tours, fraiseuses, centres d'usinage — tout ce qui tourne génère des signatures vibratoires et thermiques caractéristiques de l'usure. Elle est moins directement applicable aux défaillances électroniques soudaines (court-circuit sur un variateur) ou aux défauts liés à des erreurs de réglage humaines. Pour les circuits hydrauliques et pneumatiques, les capteurs de pression et de débit donnent d'excellents résultats. En pratique, 70 à 80% des pannes dans une PMI industrielle standard sont prédictibles avec les capteurs adéquats et un modèle bien entraîné.</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div><!-- end article-body -->
+
+        <div class="author-box">
+          <div class="author-avatar">AS</div>
+          <div>
+            <div class="author-name">Alexis Santacana</div>
+            <div class="author-role">Fondateur &amp; Data Scientist — AIAIX · Aix-en-Provence</div>
+            <p class="author-bio">Diplômé ENSAE Paris, ex-ingénieur Data chez STMicroelectronics (Rousset). Alexis a travaillé plusieurs années dans l'industrie microélectronique de la région PACA avant de fonder AIAIX pour accompagner les PMI et ETI régionales dans leurs projets d'IA industrielle. Les chiffres présentés dans cet article sont illustratifs — les résultats réels dépendent du contexte de chaque entreprise.</p>
+          </div>
+        </div>
+
+        <div class="related-section">
+          <div class="related-title">ARTICLES CONNEXES</div>
+          <div style="font-size:14px; color:var(--light); padding:16px 0; border-bottom:1px solid var(--border)">→ <a href="/blog/machine-learning-vs-ia-generative-pme/" style="color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(200,169,110,0.3);">Machine Learning vs IA générative : quoi choisir pour votre PME ?</a></div>
+          <div style="font-size:14px; color:var(--light); padding:16px 0; border-bottom:1px solid var(--border)">→ <a href="/blog/automatiser-traitement-factures-pme/" style="color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(200,169,110,0.3);">Automatiser le traitement des factures en PME</a></div>
+          <div style="font-size:14px; color:var(--light); padding:16px 0">→ <a href="/blog/aides-bpi-region-sud-ia-2026/" style="color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(200,169,110,0.3);">Aides BPI &amp; Région SUD pour financer votre IA en 2026</a></div>
+        </div>
+
+      </article>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <nav class="toc" aria-label="Table des matières">
+          <div class="toc-title">Dans cet article</div>
+          <ol>
+            <li><a href="#urgence">Pourquoi c'est urgent en 2026</a></li>
+            <li><a href="#niveaux">Les 3 niveaux de maintenance</a></li>
+            <li><a href="#fonctionnement">Comment fonctionne la MP par IA</a></li>
+            <li><a href="#capteurs">Les capteurs IoT : par où commencer</a></li>
+            <li><a href="#deploiement">Déploiement en 5 étapes</a></li>
+            <li><a href="#roi">ROI et résultats en PMI</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </nav>
+
+        <div class="sidebar-cta">
+          <div class="sidebar-cta-title">AUDIT GRATUIT</div>
+          <p>On analyse votre parc machines, on identifie les équipements critiques et on vous donne une estimation du ROI. 2 heures sur site. Sans engagement.</p>
+          <a href="/#contact" class="btn-gold-sm">Réserver mon audit →</a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <a href="/" class="footer-logo"><span>AI</span>AIX</a>
+    <ul class="footer-links-row">
+      <li><a href="/#offres">Offres</a></li>
+      <li><a href="/#methode">Méthode</a></li>
+      <li><a href="/#secteurs">Secteurs</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <span class="footer-copy">© 2026 AIAIX — Aix-en-Provence</span>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const item = this.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          this.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

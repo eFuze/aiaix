@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatisation des Processus PME en PACA — No-code & RPA | AIAIX</title>
+  <meta name="description" content="Automatisation des processus métier pour PME en PACA : workflows no-code (Make, n8n), RPA, intégration d'applications. Agence IA basée à Aix-en-Provence. Audit gratuit." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.aiaix.fr/automatisation/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.aiaix.fr/automatisation/" />
+  <meta property="og:title" content="Automatisation des Processus PME — AIAIX Aix-en-Provence" />
+  <meta property="og:description" content="Automatisez vos tâches répétitives avec le no-code et le RPA. Make, n8n, Zapier, Power Automate pour PME de la région PACA." />
+  <meta property="og:image" content="https://www.aiaix.fr/og-image.svg" />
+  <meta property="og:locale" content="fr_FR" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Automatisation des Processus PME PACA",
+    "provider": {"@type": "Organization", "name": "AIAIX", "url": "https://www.aiaix.fr"},
+    "description": "Automatisation des workflows répétitifs via no-code (Make, n8n, Power Automate) et RPA pour les PME de Provence-Alpes-Côte d'Azur.",
+    "areaServed": [
+      {"@type": "City", "name": "Aix-en-Provence"},
+      {"@type": "City", "name": "Marseille"},
+      {"@type": "State", "name": "Provence-Alpes-Côte d'Azur"}
+    ],
+    "serviceType": "Automatisation No-code & RPA"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Quelle est la différence entre no-code et RPA ?", "acceptedAnswer": {"@type": "Answer", "text": "Le no-code (Make, n8n, Zapier) connecte des applications via leurs API pour automatiser des flux de données entre systèmes qui communiquent bien ensemble. Le RPA (UiPath, Power Automate Desktop) simule les actions d'un utilisateur sur des interfaces graphiques — utile quand les applications n'ont pas d'API ou sont des logiciels legacy. En pratique, nous combinons souvent les deux."}},
+      {"@type": "Question", "name": "Combien coûte un projet d'automatisation pour une PME ?", "acceptedAnswer": {"@type": "Answer", "text": "Un projet d'automatisation simple (1 workflow, 2-3 applications connectées) démarre à quelques jours de prestation. Un projet plus complexe (multi-workflows, logique conditionnelle, gestion d'erreurs, formation équipe) représente 5 à 15 jours. L'audit gratuit permet de chiffrer précisément avant engagement."}},
+      {"@type": "Question", "name": "Mes données sont-elles en sécurité avec les outils no-code ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend de l'outil et de votre configuration. Make et n8n peuvent être hébergés en Europe (ou en auto-hébergement pour n8n) pour les données sensibles. Nous sélectionnons les outils en fonction de vos contraintes de confidentialité et configurons les droits d'accès au minimum nécessaire."}}
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23080808'/><text x='50%25' y='52%25' font-family='sans-serif' font-size='13' font-weight='700' fill='%23c8a96e' text-anchor='middle' dominant-baseline='central'>AI</text></svg>">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B77KRLWRJQ"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-B77KRLWRJQ');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --gold: #c8a96e; --gold-light: #d4b97e; --bg: #080808; --surface: #111; --surface2: #1a1a1a; --text: #e8e8e4; --text-muted: #888; --border: rgba(200,169,110,0.15); }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,8,8,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    .breadcrumb { max-width: 1200px; margin: 0 auto; padding: 90px 24px 0; font-size: 0.8rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--text-muted); }
+    .breadcrumb span { color: var(--gold); }
+
+    .hero { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero-tag { display: inline-block; background: rgba(200,169,110,0.1); border: 1px solid var(--border); color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; letter-spacing: 1px; margin-bottom: 24px; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub { font-size: 1.15rem; color: var(--text-muted); max-width: 640px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: #000; font-weight: 500; padding: 14px 28px; border-radius: 4px; transition: background 0.2s; font-size: 0.95rem; }
+    .hero-cta:hover { background: var(--gold-light); text-decoration: none; }
+
+    section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; border-top: 1px solid var(--border); }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: 1px; margin-bottom: 48px; }
+    h2 em { font-style: normal; color: var(--gold); }
+
+    .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .problem-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
+    .problem-icon { font-size: 2rem; margin-bottom: 16px; }
+    .problem-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 10px; color: var(--text); }
+    .problem-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .solution-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
+    .solution-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 12px; color: var(--gold); }
+    .solution-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+    .solution-roi { font-size: 0.8rem; background: rgba(200,169,110,0.08); border-left: 2px solid var(--gold); padding: 8px 12px; color: var(--gold); border-radius: 0 4px 4px 0; }
+
+    /* USECASES TABLE */
+    .usecases-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .usecases-table th { text-align: left; padding: 12px 16px; color: var(--gold); font-weight: 500; border-bottom: 1px solid var(--border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .usecases-table td { padding: 14px 16px; border-bottom: 1px solid rgba(200,169,110,0.08); vertical-align: top; color: var(--text-muted); }
+    .usecases-table td:first-child { color: var(--text); font-weight: 400; }
+    .usecases-table tr:last-child td { border-bottom: none; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; padding: 20px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-q::after { content: '+'; color: var(--gold); font-size: 1.4rem; flex-shrink: 0; }
+    .faq-q[aria-expanded="true"]::after { content: '−'; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 24px; }
+    .faq-a.open { max-height: 400px; padding: 0 24px 20px; }
+    .faq-a p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    .cta-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 56px 40px; text-align: center; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--text-muted); max-width: 520px; margin: 0 auto 32px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: #000; font-weight: 500; padding: 14px 28px; border-radius: 4px; transition: background 0.2s; }
+    .cta-btn:hover { background: var(--gold-light); text-decoration: none; }
+
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .related-card { border: 1px solid var(--border); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
+    .related-card:hover { border-color: var(--gold); }
+    .related-card .tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
+    .related-card h3 { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 2px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); opacity: 0.6; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">AIAIX</a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#secteurs">Secteurs</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/#audit">Audit gratuit</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">Accueil</a> › <a href="/#services">Services</a> › <span>Automatisation</span>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">No-code · RPA · Workflows · PACA</div>
+  <h1>Automatisez vos tâches<br><em>répétitives</em> avec l'IA</h1>
+  <p class="hero-sub">Saisie manuelle, copier-coller entre logiciels, relances email, traitement de formulaires : chaque heure passée sur ces tâches est une heure perdue. L'automatisation no-code les supprime — sans coder.</p>
+  <a href="/#audit" class="hero-cta">Identifier mes tâches automatisables →</a>
+</div>
+
+<section>
+  <p class="section-label">Le problème</p>
+  <h2>Ce que vos équipes font <em>à la main</em></h2>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="problem-icon">📋</div>
+      <h3>Saisies redondantes entre systèmes</h3>
+      <p>Une commande reçue par email doit être ressaisie dans le CRM, puis dans la compta, puis dans l'ERP. Chaque saisie prend du temps et crée des risques d'erreur.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📧</div>
+      <h3>Relances et notifications manuelles</h3>
+      <p>Relances impayés, rappels de rendez-vous, notifications de livraison, alertes de stock : des tâches 100% prévisibles que vos équipes font manuellement tous les jours.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📂</div>
+      <h3>Traitement manuel de documents</h3>
+      <p>Factures, bons de commande, bulletins de paie, contrats : ouvrir, lire, extraire, classer, renommer — des heures de travail non qualifié qui bloquent les vraies compétences.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📊</div>
+      <h3>Rapports agrégés à la main</h3>
+      <p>Chaque semaine ou chaque mois, quelqu'un compile des données depuis plusieurs sources dans un Excel ou un PowerPoint. Ce processus est automatisable à 100%.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Cas d'usage par fonction</p>
+  <h2>Ce qu'on peut <em>automatiser</em> chez vous</h2>
+  <div class="table-wrap">
+    <table class="usecases-table">
+      <thead>
+        <tr>
+          <th>Fonction</th>
+          <th>Tâches automatisables</th>
+          <th>Outils typiques</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Comptabilité & Finance</td>
+          <td>Extraction factures, rapprochement bancaire, relances impayés, reporting mensuel</td>
+          <td>Make + Pennylane / Sage</td>
+        </tr>
+        <tr>
+          <td>Ressources Humaines</td>
+          <td>Onboarding collaborateur, collecte feuilles de temps, envoi bulletins, alertes congés</td>
+          <td>n8n + Silae / Lucca</td>
+        </tr>
+        <tr>
+          <td>Commercial & CRM</td>
+          <td>Création de contacts depuis formulaires, suivi pipeline, relances prospects, alertes CRM</td>
+          <td>Make + HubSpot / Pipedrive</td>
+        </tr>
+        <tr>
+          <td>Service client</td>
+          <td>Tri et affectation tickets, réponses automatiques aux questions fréquentes, escalade</td>
+          <td>n8n + Zendesk / Intercom</td>
+        </tr>
+        <tr>
+          <td>Logistique & Supply</td>
+          <td>Confirmation commande fournisseur, alerte rupture stock, mise à jour tracking client</td>
+          <td>Make + ERP / TMS</td>
+        </tr>
+        <tr>
+          <td>Direction</td>
+          <td>Dashboard KPI automatique, consolidation reporting filiales, alertes seuils critiques</td>
+          <td>n8n + Google Sheets / BI</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Notre offre</p>
+  <h2>Comment nous <em>travaillons</em></h2>
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <h3>Cartographie des processus</h3>
+      <p>Atelier d'une journée avec vos équipes pour identifier et prioriser les tâches répétitives. Estimation du temps gagné par workflow automatisé. Priorisation par ROI.</p>
+      <div class="solution-roi">Livrable : carte des processus + plan d'automatisation priorisé</div>
+    </div>
+    <div class="solution-card">
+      <h3>Développement des workflows</h3>
+      <p>Construction des automatisations sur Make, n8n ou Power Automate selon vos contraintes (RGPD, hébergement, licences existantes). Tests, gestion des erreurs, documentation.</p>
+      <div class="solution-roi">Délai : 1 à 3 semaines par workflow selon la complexité</div>
+    </div>
+    <div class="solution-card">
+      <h3>Intégration & connexion systèmes</h3>
+      <p>Connexion de vos applications existantes (CRM, ERP, compta, emails, formulaires) via API ou connecteurs natifs. Gestion des authentifications et des flux de données.</p>
+      <div class="solution-roi">Compatible avec 1000+ applications via connecteurs natifs</div>
+    </div>
+    <div class="solution-card">
+      <h3>Formation & autonomie</h3>
+      <p>Formation de votre équipe à la maintenance et l'évolution des workflows. Documentation complète. Support post-déploiement de 30 jours pour ajustements.</p>
+      <div class="solution-roi">Objectif : votre équipe autonome après la mission</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Questions fréquentes</p>
+  <h2>FAQ <em>Automatisation</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Quelle est la différence entre no-code et RPA ?</button>
+      <div class="faq-a">
+        <p>Le no-code (Make, n8n, Zapier) connecte des applications via leurs API pour automatiser des flux de données entre systèmes qui communiquent bien ensemble. Le RPA (UiPath, Power Automate Desktop) simule les actions d'un utilisateur sur des interfaces graphiques — utile quand les applications n'ont pas d'API ou sont des logiciels legacy. En pratique, nous combinons souvent les deux selon les systèmes en place.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Combien coûte un projet d'automatisation pour une PME ?</button>
+      <div class="faq-a">
+        <p>Un projet d'automatisation simple (1 workflow, 2-3 applications connectées) démarre à quelques jours de prestation. Un projet plus complexe (multi-workflows, logique conditionnelle, gestion d'erreurs avancée, formation équipe) représente 5 à 15 jours. À cela s'ajoutent les coûts d'abonnement aux outils no-code (Make : 9-16€/mois pour les PME, n8n peut être auto-hébergé gratuitement). L'audit gratuit permet de chiffrer précisément avant engagement.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Mes données sont-elles en sécurité avec les outils no-code ?</button>
+      <div class="faq-a">
+        <p>Cela dépend de l'outil et de votre configuration. Make et n8n peuvent être hébergés en Europe pour les données sensibles, et n8n peut être auto-hébergé sur votre infrastructure pour un contrôle total. Nous sélectionnons les outils en fonction de vos contraintes RGPD et de confidentialité, et configurons les droits d'accès au minimum nécessaire (principe du moindre privilège).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-block">
+    <p class="section-label">Passez à l'action</p>
+    <h2>Audit <em>automatisation</em> gratuit</h2>
+    <p>En 45 minutes, nous identifions vos 3 processus les plus chronophages et estimons le temps récupérable chaque semaine. Zéro engagement, zéro jargon technique.</p>
+    <a href="/#audit" class="cta-btn">Demander l'audit gratuit →</a>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Aller plus loin</p>
+  <h2>Nos autres <em>services IA</em></h2>
+  <div class="related-grid">
+    <a href="/microsoft-copilot/" class="related-card">
+      <div class="tag">Service</div>
+      <h3>Microsoft Copilot — Déploiement & formation pour PME</h3>
+    </a>
+    <a href="/industrie/" class="related-card">
+      <div class="tag">Industrie</div>
+      <h3>IA pour l'industrie PACA — Maintenance prédictive & contrôle qualité</h3>
+    </a>
+    <a href="/immobilier/" class="related-card">
+      <div class="tag">Immobilier</div>
+      <h3>IA pour l'immobilier — Scoring locataires & gestion documentaire</h3>
+    </a>
+    <a href="/logistique/" class="related-card">
+      <div class="tag">Logistique</div>
+      <h3>IA pour la logistique — Optimisation tournées & stocks</h3>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AIAIX</div>
+    <div class="footer-links">
+      <a href="/">Accueil</a>
+      <a href="/#services">Services</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#audit">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 AIAIX — Aix-en-Provence, PACA — <a href="mailto:contact@aiaix.fr">contact@aiaix.fr</a></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!expanded) {
+      btn.setAttribute('aria-expanded', 'true');
+      btn.nextElementSibling.classList.add('open');
+    }
+  });
+});
+</script>
+</body>
+</html>

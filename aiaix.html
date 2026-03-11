@@ -34,6 +34,16 @@
   <meta name="twitter:title" content="AIAIX — Agence IA Aix-en-Provence" />
   <meta name="twitter:description" content="Intégration de l'IA pour les entreprises de la région PACA. Résultats mesurables en 4 semaines." />
   <meta name="twitter:image" content="https://www.aiaix.fr/logo.png" />
+  <meta name="twitter:image:alt" content="AIAIX — Agence IA Aix-en-Provence" />
+
+  <!-- ===== MOBILE / PWA ===== -->
+  <meta name="theme-color" content="#080808" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AIAIX" />
+
+  <!-- ===== PRECONNECT PERFORMANCE ===== -->
+  <link rel="preconnect" href="https://www.clarity.ms" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
   <!-- ===== SCHEMA.ORG — LocalBusiness ===== -->
   <script type="application/ld+json">
@@ -125,6 +135,91 @@
       }
     ]
   }
+  </script>
+
+  <!-- ===== SCHEMA.ORG — WebSite (Sitelinks + SearchAction) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AIAIX",
+    "alternateName": "Agence IA Aix-en-Provence",
+    "url": "https://www.aiaix.fr",
+    "description": "Agence spécialisée en intégration de l'intelligence artificielle pour les PME et ETI d'Aix-en-Provence et de la région PACA.",
+    "inLanguage": "fr-FR",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AIAIX",
+      "url": "https://www.aiaix.fr",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.aiaix.fr/logo.png",
+        "width": 512,
+        "height": 512
+      }
+    }
+  }
+  </script>
+
+  <!-- ===== SCHEMA.ORG — Person (fondateur, E-E-A-T) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexis Santacana",
+    "jobTitle": "Fondateur & Data Scientist",
+    "description": "Expert en intelligence artificielle et Data Science, diplômé de l'ENSAE Paris, ex-ingénieur Data chez STMicroelectronics. Fondateur de l'agence AIAIX à Aix-en-Provence, spécialisée dans l'intégration de l'IA pour les PME et ETI de la région PACA.",
+    "url": "https://www.aiaix.fr",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "AIAIX",
+      "url": "https://www.aiaix.fr"
+    },
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "ENSAE Paris"
+    },
+    "knowsAbout": [
+      "Intelligence Artificielle",
+      "Machine Learning",
+      "Data Science",
+      "Microsoft Copilot",
+      "Power BI",
+      "Automatisation de processus",
+      "Transformation digitale PME"
+    ]
+  }
+  </script>
+
+  <!-- ===== SCHEMA.ORG — Services détaillés ===== -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Audit IA gratuit pour PME",
+      "provider": {"@type": "Organization", "name": "AIAIX", "url": "https://www.aiaix.fr"},
+      "description": "Audit de maturité IA de 2 heures pour identifier les 3 opportunités IA à plus fort ROI dans votre entreprise. Gratuit et sans engagement.",
+      "areaServed": {"@type": "State", "name": "Provence-Alpes-Côte d'Azur"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Audit offert"}
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Intégration Microsoft Copilot pour entreprises",
+      "provider": {"@type": "Organization", "name": "AIAIX", "url": "https://www.aiaix.fr"},
+      "description": "Déploiement et configuration de Microsoft Copilot dans vos outils Microsoft 365. Formation des équipes et automatisation des workflows.",
+      "areaServed": {"@type": "State", "name": "Provence-Alpes-Côte d'Azur"}
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Machine Learning sur mesure pour PME",
+      "provider": {"@type": "Organization", "name": "AIAIX", "url": "https://www.aiaix.fr"},
+      "description": "Développement de modèles Machine Learning personnalisés sur vos données métier. Maintenance prédictive, classification, prévision de la demande.",
+      "areaServed": {"@type": "State", "name": "Provence-Alpes-Côte d'Azur"}
+    }
+  ]
   </script>
 
   <!-- ===== FAVICON ===== -->
@@ -1060,6 +1155,93 @@
     }
     .form-note { font-size: 12px; color: var(--muted); }
 
+    /* ==============================
+       HAMBURGER + MOBILE NAV
+    ============================== */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; align-items: center;
+      gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 8px; z-index: 201; color: var(--white);
+    }
+    .hamburger-line {
+      display: block; width: 22px; height: 1px;
+      background: currentColor;
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .nav-hamburger.open .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    .nav-hamburger.open .hamburger-line:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(8,8,8,0.97);
+      backdrop-filter: blur(24px);
+      z-index: 199;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 40px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 10vw, 56px);
+      letter-spacing: 0.08em;
+      color: var(--white); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover,
+    .mobile-nav a.mobile-cta { color: var(--gold); }
+
+    /* ==============================
+       MODALS LÉGAUX
+    ============================== */
+    .legal-modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(16px);
+      z-index: 500;
+      overflow-y: auto; padding: 40px 20px;
+    }
+    .legal-modal.open { display: flex; align-items: flex-start; justify-content: center; }
+    .legal-modal-inner {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      max-width: 680px; width: 100%;
+      padding: 56px 56px 64px;
+      position: relative; margin: auto;
+    }
+    .legal-modal-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: 1px solid var(--border);
+      color: var(--muted); font-size: 16px; line-height: 1;
+      width: 36px; height: 36px;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .legal-modal-close:hover { border-color: var(--gold); color: var(--gold); }
+    .legal-modal-inner h2 {
+      font-family: var(--font-display);
+      font-size: 38px; letter-spacing: 0.05em;
+      color: var(--white); margin-bottom: 40px;
+      border-bottom: 1px solid var(--border); padding-bottom: 28px;
+    }
+    .legal-content h3 {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      margin: 28px 0 10px;
+    }
+    .legal-content p {
+      font-size: 14px; color: var(--muted); line-height: 1.85;
+    }
+    .legal-content a { color: var(--gold); text-decoration: none; }
+    .legal-content a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .legal-modal-inner { padding: 40px 24px 48px; }
+    }
+
     /* Reveal on scroll */
     .reveal {
       opacity: 0; transform: translateY(40px);
@@ -1161,6 +1343,7 @@
       nav { padding: 16px 20px; }
       nav.scrolled { padding: 12px 20px; }
       .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
       .logo { font-size: 24px; }
 
       #hero { padding: 0 20px; }
@@ -1193,6 +1376,7 @@
       .zone-cities { grid-template-columns: 1fr; }
     }
   </style>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 
 <body>
@@ -1215,6 +1399,20 @@
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#contact" class="nav-cta">Audit gratuit →</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="#offres">Offres</a>
+    <a href="#methode">Méthode</a>
+    <a href="#secteurs">Secteurs</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="mobile-cta">Audit gratuit →</a>
   </nav>
 
   <main>
@@ -1231,7 +1429,7 @@
         <div class="eyebrow-badge">Fondée en 2025</div>
       </div>
 
-      <h1 class="hero-headline">
+      <h1 class="hero-headline" aria-label="Agence IA à Aix-en-Provence — Intelligence Artificielle pour PME et ETI en région PACA">
         <span class="headline-row">L'INTELLIGENCE</span>
         <span class="headline-row headline-gold">ARTIFICIELLE</span>
         <span class="headline-row headline-serif">au service de vos</span>
@@ -1793,16 +1991,60 @@
 
       <div class="footer-col">
         <div class="footer-col-title">Contact</div>
+        <address style="font-style:normal">
         <ul class="footer-links">
           <li><a href="mailto:contact@aiaix.fr">contact@aiaix.fr</a></li>
           <li><span style="color:var(--muted);font-size:13px">Aix-en-Provence, 13100</span></li>
           <li><a href="#mentions-legales">Mentions légales</a></li>
           <li><a href="#confidentialite">Politique de confidentialité</a></li>
         </ul>
+        </address>
       </div>
     </div>
     <div class="footer-bottom">© 2026 AIAIX — Aix-en-Provence</div>
   </footer>
+
+  <!-- ===== MENTIONS LÉGALES ===== -->
+  <div class="legal-modal" id="modalMentions" role="dialog" aria-modal="true" aria-labelledby="mentionsTitle">
+    <div class="legal-modal-inner">
+      <button class="legal-modal-close" aria-label="Fermer">✕</button>
+      <h2 id="mentionsTitle">Mentions légales</h2>
+      <div class="legal-content">
+        <h3>Éditeur du site</h3>
+        <p>AIAIX — Alexis Santacana<br>Aix-en-Provence, 13100<br><a href="mailto:contact@aiaix.fr">contact@aiaix.fr</a></p>
+        <h3>Hébergement</h3>
+        <p>Netlify, Inc. — 2325 3rd Street, Suite 296, San Francisco, CA 94107</p>
+        <h3>Propriété intellectuelle</h3>
+        <p>L'ensemble du contenu de ce site (textes, visuels, structure) est la propriété exclusive d'AIAIX et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle. Toute reproduction sans autorisation est interdite.</p>
+        <h3>Responsabilité</h3>
+        <p>AIAIX s'efforce d'assurer l'exactitude des informations publiées sur ce site mais ne saurait être tenu responsable d'erreurs, d'omissions ou des résultats qui pourraient être obtenus par un mauvais usage de ces informations.</p>
+        <h3>Liens externes</h3>
+        <p>AIAIX décline toute responsabilité quant au contenu des sites externes vers lesquels ce site peut renvoyer.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== POLITIQUE DE CONFIDENTIALITÉ ===== -->
+  <div class="legal-modal" id="modalConfidentialite" role="dialog" aria-modal="true" aria-labelledby="confidentialiteTitle">
+    <div class="legal-modal-inner">
+      <button class="legal-modal-close" aria-label="Fermer">✕</button>
+      <h2 id="confidentialiteTitle">Politique de confidentialité</h2>
+      <div class="legal-content">
+        <h3>Responsable du traitement</h3>
+        <p>AIAIX — Alexis Santacana — <a href="mailto:contact@aiaix.fr">contact@aiaix.fr</a></p>
+        <h3>Données collectées via le formulaire</h3>
+        <p>Prénom, adresse email professionnelle, nom de l'entreprise, secteur d'activité, effectif et message optionnel. Ces champs sont nécessaires pour répondre à votre demande d'audit.</p>
+        <h3>Finalité du traitement</h3>
+        <p>Les données collectées sont utilisées exclusivement pour répondre à votre demande de contact et organiser l'audit IA. Elles ne sont ni vendues, ni partagées avec des tiers.</p>
+        <h3>Durée de conservation</h3>
+        <p>Vos données sont conservées 3 ans à compter de notre dernier échange, puis supprimées.</p>
+        <h3>Vos droits (RGPD)</h3>
+        <p>Conformément au Règlement Général sur la Protection des Données (UE 2016/679), vous disposez d'un droit d'accès, de rectification, d'effacement, de portabilité et d'opposition. Pour exercer ces droits : <a href="mailto:contact@aiaix.fr">contact@aiaix.fr</a></p>
+        <h3>Cookies et traceurs</h3>
+        <p>Ce site utilise Google Analytics 4 (mesure d'audience anonymisée) et Microsoft Clarity (enregistrement de session anonymisé). Ces outils déposent des cookies. Vous pouvez les désactiver dans les paramètres de votre navigateur ou via <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out</a>.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== JS ===== -->
   <script>
@@ -1840,6 +2082,51 @@
       });
     }, { threshold: 0.1 });
     reveals.forEach(r => obs.observe(r));
+
+    // Hamburger menu mobile
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    if (hamburger && mobileNav) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+
+    // Modals légaux
+    function openLegalModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeLegalModals() {
+      document.querySelectorAll('.legal-modal').forEach(m => m.classList.remove('open'));
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('a[href="#mentions-legales"]').forEach(a => {
+      a.addEventListener('click', e => { e.preventDefault(); openLegalModal('modalMentions'); });
+    });
+    document.querySelectorAll('a[href="#confidentialite"]').forEach(a => {
+      a.addEventListener('click', e => { e.preventDefault(); openLegalModal('modalConfidentialite'); });
+    });
+    document.querySelectorAll('.legal-modal-close').forEach(btn => {
+      btn.addEventListener('click', closeLegalModals);
+    });
+    document.querySelectorAll('.legal-modal').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) closeLegalModals(); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLegalModals();
+    });
 
     // FAQ — addEventListener (suppression des onclick inline)
     document.querySelectorAll('.faq-q').forEach(btn => {
